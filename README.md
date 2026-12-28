@@ -1,6 +1,6 @@
-# Login & Register Welcome Page (`pr-01`)
+# Login & Register UI (`pr-01`)
 
-A simple HTML welcome page providing entry points for Login and Register flows, deployed automatically with GitHub Pages.
+A clean, responsive HTML/CSS welcome, login, and registration frontend demo deployed automatically with GitHub Pages.
 
 ## Live Demo
 
@@ -8,7 +8,10 @@ A simple HTML welcome page providing entry points for Login and Register flows, 
 
 ## Files
 
-- `index.html` — Welcome landing page with Login and Register buttons
+- `index.html` — Welcome landing page with Login and Register entry buttons
+- `login.html` — Sign-in form with client-side validation and demo feedback
+- `register.html` — Registration form with password match validation
+- `style.css` — Shared dark-theme responsive card layout
 - `.github/workflows/static.yml` — GitHub Pages deployment workflow
 
-> **Note:** `index.html` links to `style.css`, `login.html`, and `register.html`, which can be added to complete the styling and navigation flow.
+> **Note:** Forms use client-side validation only (static frontend demo with no backend authentication).
