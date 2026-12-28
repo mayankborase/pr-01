@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Create Account</h2>
+        <p>Fill in your details to register.</p>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="At least 6 characters" minlength="6" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" minlength="6" required>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+        <div id="statusMessage" class="status-message" role="alert"></div>
+        <div class="helper-link">
+            Already have an account? <a href="login.html">Login</a><br>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </div>
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            var name = document.getElementById("fullName").value.trim();
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+            var status = document.getElementById("statusMessage");
+
+            if (password !== confirmPassword) {
+                status.className = "status-message error";
+                status.textContent = "Passwords do not match. Please try again.";
+                return;
+            }
+
+            status.className = "status-message success";
+            status.textContent = "Demo account validated for " + name + " (static frontend demo — no backend connected).";
+        });
+    </script>
+</body>
+</html>
